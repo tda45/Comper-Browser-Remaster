@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  background: #0f0f0f;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Glass */
+.glass {
+  background: rgba(30,30,30,0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.titlebar {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  position: relative;
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+}
+
+/* 🔥 Chrome Overlap */
+.tab {
+  position: relative;
+  padding: 8px 35px 8px 20px;
+  background: rgba(70,70,70,0.7);
+  border-radius: 14px 14px 0 0;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-left: -14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.tab:first-child {
+  margin-left: 0;
+}
+
+.tab:hover {
+  background: rgba(100,100,100,0.7);
+  z-index: 5;
+}
+
+.tab.active {
+  background: #3a3a3a;
+  z-index: 10;
+  transform: translateY(-2px);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.8);
+}
+
+/* ❌ Close Button */
+.tab .close-btn {
+  position: absolute;
+  right: 8px;
+  opacity: 0;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.tab:hover .close-btn {
+  opacity: 1;
+}
+
+.tab .close-btn:hover {
+  color: #ff5f5f;
+}
+
+.add-tab {
+  margin-left: 10px;
+  padding: 6px 12px;
+  background: rgba(60,60,60,0.6);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-tab:hover {
+  background: rgba(80,80,80,0.8);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+.navbar button {
+  background: rgba(60,60,60,0.6);
+  border: none;
+  color: white;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background: rgba(90,90,90,0.8);
+}
+
+#urlBar {
+  flex: 1;
+  background: rgba(60,60,60,0.6);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  color: white;
+  outline: none;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  position: relative;
+  background: #000;
+}
+
+webview {
+  flex: 1;
+  display: none;
+}
+
+webview.active {
+  display: flex;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Comper Browser Remaster</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="titlebar glass">
+    <div class="tabs" id="tabs"></div>
+    <div class="add-tab" onclick="addTab()">＋</div>
+  </div>
+
+  <div class="navbar glass">
+    <button onclick="goBack()">←</button>
+    <button onclick="goForward()">→</button>
+    <button onclick="refresh()">⟳</button>
+
+    <input type="text" id="urlBar"
+           placeholder="Search or enter website"
+           onkeydown="handleKey(event)">
+  </div>
+
+  <div class="content" id="content"></div>
+
+</div>
+
+<script src="dist/renderer.js"></script>
+</body>
+</html>
